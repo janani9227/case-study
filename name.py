@@ -1,18 +1,35 @@
-import random
-import time
+# Library Management System - Version 1
 
-quotes = [
-    "Believe in yourself.",
-    "Keep going, you're doing great!",
-    "Small steps lead to big changes.",
-    "Dream big. Start small.",
-    "Every day is a new chance."
-]
+books = []
 
-print("✨ Random Motivation Generator ✨\n")
+def add_book(title):
+    books.append(title)
+    print(f"Book '{title}' added successfully!")
 
-for i in range(3):
-    time.sleep(1)
-    print(f"Quote {i+1}: {random.choice(quotes)}")
+def show_books():
+    if not books:
+        print("No books available.")
+    else:
+        print("\nAvailable Books:")
+        for i, book in enumerate(books, start=1):
+            print(f"{i}. {book}")
 
-print("\nHave a nice day! 🌸")
+while True:
+    print("\n--- Library Management System ---")
+    print("1. Add Book")
+    print("2. Show Books")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        title = input("Enter book title: ")
+        add_book(title)
+    elif choice == "2":
+        show_books()
+    elif choice == "3":
+        print("Exiting Library System...")
+        break
+    else:
+        print("Invalid choice. Try again.")
+        
